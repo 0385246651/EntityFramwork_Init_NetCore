@@ -1,0 +1,23 @@
+﻿@page
+@using EntityFramwork.models
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+    var posts = ViewData["posts"] as List<Article> ?? new List<Article>();
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+using EntityFramwork.models;
+#line default
+#line hidden
+
+<ol>
+    @foreach (var item in posts)
+    {
+        <li>@item.Title</li>
+    }
+
+</ol>
