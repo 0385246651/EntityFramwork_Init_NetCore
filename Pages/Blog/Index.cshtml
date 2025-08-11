@@ -19,8 +19,6 @@
 
 
 <h1>Dnh sách bài viết</h1>
-<partial name="_Paging" model="@pagingModel" />
-
 
 <form method="get" asp-page="./Index">
     <label>Tìm kiếm</label>
@@ -75,6 +73,9 @@
         }
     </tbody>
 </table>
+
+<partial name="_Paging" model="@pagingModel" />
+
 @* 
 <p>Số trang: @Model.Article.PageCount</p>
 
