@@ -1,0 +1,84 @@
+@page
+@model EntityFramwork.Pages_Blog.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+    int i = 0;
+}
+
+
+
+@{
+    var pagingModel = new EntityFramwork.Helpers.PagingModel()
+    {
+        currentpage = Model.currentPage,
+        countpages = Model.countPages,
+        generateUrl = (int? p) => Url.Page("/Blog/Index", new { p = p })
+    };
+}
+
+
+<h1>Dnh sách bài viết</h1>
+<partial name="_Paging" model="@pagingModel" />
+
+
+<form method="get" asp-page="./Index">
+    <label>Tìm kiếm</label>
+    <input name="SearchString" value="" />
+
+    <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+</form>
+@Model.countPages
+@Model.currentPage
+<p>
+    <a asp-page="./Create" class="btn btn-primary">Tạo mới</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                STT
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Article[0].Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Article[0].Created)
+            </th>
+
+            @* <th>
+                @Html.DisplayNameFor(model => model.Article[0].Content)
+            </th> *@
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Article)
+        {
+            <tr>
+                <td>@(++i)</td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Created)
+                </td>
+                @* <td>
+                    @Html.DisplayFor(modelItem => item.Content)
+                </td> *@
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-primary">Chỉnh sửa</a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-info">Xem</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-danger">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@* 
+<p>Số trang: @Model.Article.PageCount</p>
+
+<p>Trang hiện tại: @Model.Article.PageIndex / Tổng số trang: @Model.Article.PageCount</p>
+
+<paging-links paging-list="@Model.Article" class="pagination justify-content-center" asp-route-pageIndex=""
+    style="margin-top: 20px;" /> *@
